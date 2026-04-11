@@ -5,9 +5,11 @@
     const navbar   = document.getElementById('navbar');
     const navLinks = document.querySelectorAll('.nav-menu a');
     const sections = document.querySelectorAll('main section[id]');
+    const backToTop = document.getElementById('backToTop');
 
     function onScroll() {
       navbar.classList.toggle('scrolled', window.scrollY > 50);
+      backToTop.classList.toggle('visible', window.scrollY > 300);
       let current = '';
       sections.forEach(sec => {
         if (window.scrollY >= sec.offsetTop - 90) current = sec.id;
@@ -17,6 +19,10 @@
       });
     }
     window.addEventListener('scroll', onScroll, { passive: true });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
 
     /* ── 2. HAMBURGER MENU ───────────────────────────────────── */
     const navToggle = document.getElementById('navToggle');
