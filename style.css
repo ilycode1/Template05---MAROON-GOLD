@@ -18,8 +18,8 @@
        RESET & BASE
     ============================================================ */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-size: 16px; }
-    body { font-family: var(--font-body); color: var(--color-text); background: var(--color-bg); line-height: 1.7; overflow-x: hidden; }
+    html { scroll-behavior: smooth; font-size: 16px; overflow-x: hidden; }
+    body { font-family: var(--font-body); color: var(--color-text); background: var(--color-bg); line-height: 1.7; overflow-x: hidden; width: 100%; }
     img { max-width: 100%; height: auto; display: block; }
     a { text-decoration: none; color: inherit; }
     ul { list-style: none; }
@@ -78,7 +78,7 @@
     /* ============================================================
        NAVBAR
     ============================================================ */
-    nav#navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 16px 0; transition: all 0.3s ease; }
+    nav#navbar { position: fixed; top: 0; left: 0; right: 0; width: 100%; z-index: 1000; padding: 16px 0; transition: all 0.3s ease; }
     nav#navbar.scrolled { background: rgba(123,31,46,0.97); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 10px 0; box-shadow: 0 4px 30px rgba(0,0,0,0.3); }
     .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; }
     .nav-brand { display: flex; align-items: center; gap: 12px; color: #fff; }
@@ -405,9 +405,10 @@
       .tentang-grid, .stats-grid, .programs-grid, .facilities-grid,
       .teachers-grid, .kesiswaan-grid, .achievements-grid,
       .berita-layout, .lokasi-grid, .kontak-grid, .footer-grid { grid-template-columns: 1fr; }
-      .nav-inner { padding: 0 12px; }
-      .nav-name { font-size: 0.88rem; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .nav-toggle { flex-shrink: 0; }
+      .nav-inner { padding: 0 12px; width: 100%; }
+      .nav-brand { min-width: 0; overflow: hidden; }
+      .nav-name { font-size: 0.88rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .nav-toggle { flex-shrink: 0; margin-left: 8px; }
       .nav-menu {
         display: none; flex-direction: column; gap: 0;
         position: absolute; top: 100%; left: 0; right: 0;
